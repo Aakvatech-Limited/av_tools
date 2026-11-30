@@ -1,0 +1,122 @@
+[
+  {
+    "dt": "Company",
+    "fieldname": "default_item_tax_template",
+    "insert_after": "default_in_transit_warehouse",
+    "module": "Av Tools",
+    "doctype": "Custom Field",
+    "fieldtype": "Link",
+    "label": "Default Item Tax Template",
+    "options": "Item Tax Template",
+    "fetch_from": "",
+    "fetch_if_empty": 0
+  },
+  {
+    "dt": "Quotation",
+    "fieldname": "default_item_tax_template",
+    "insert_after": "taxes_and_charges",
+    "module": "Av Tools",
+    "doctype": "Custom Field",
+    "fieldtype": "Link",
+    "label": "Default Item Tax Template",
+    "options": "Item Tax Template",
+    "fetch_from": "",
+    "fetch_if_empty": 0
+  },
+  {
+    "dt": "Sales Order",
+    "fieldname": "default_item_tax_template",
+    "insert_after": "taxes_and_charges",
+    "module": "Av Tools",
+    "doctype": "Custom Field",
+    "fieldtype": "Link",
+    "label": "Default Item Tax Template",
+    "options": "Item Tax Template",
+    "fetch_from": "",
+    "fetch_if_empty": 0
+  },
+  {
+    "dt": "Delivery Note",
+    "fieldname": "default_item_tax_template",
+    "insert_after": "taxes_and_charges",
+    "module": "Av Tools",
+    "doctype": "Custom Field",
+    "fieldtype": "Link",
+    "label": "Default Item Tax Template",
+    "options": "Item Tax Template",
+    "fetch_from": "",
+    "fetch_if_empty": 0
+  },
+  {
+    "dt": "Sales Invoice",
+    "fieldname": "default_item_tax_template",
+    "insert_after": "taxes_and_charges",
+    "module": "Av Tools",
+    "doctype": "Custom Field",
+    "fieldtype": "Link",
+    "label": "Default Item Tax Template",
+    "options": "Item Tax Template",
+    "fetch_from": "",
+    "fetch_if_empty": 0
+  },
+  {
+    "dt": "POS Invoice",
+    "fieldname": "default_item_tax_template",
+    "insert_after": "taxes_and_charges",
+    "module": "Av Tools",
+    "doctype": "Custom Field",
+    "fieldtype": "Link",
+    "label": "Default Item Tax Template",
+    "options": "Item Tax Template",
+    "fetch_from": "",
+    "fetch_if_empty": 0
+  },
+  {
+    "dt": "Supplier Quotation",
+    "fieldname": "default_item_tax_template",
+    "insert_after": "taxes_and_charges",
+    "module": "Av Tools",
+    "doctype": "Custom Field",
+    "fieldtype": "Link",
+    "label": "Default Item Tax Template",
+    "options": "Item Tax Template",
+    "fetch_from": "",
+    "fetch_if_empty": 0
+  },
+  {
+    "dt": "Purchase Order",
+    "fieldname": "default_item_tax_template",
+    "insert_after": "taxes_and_charges",
+    "module": "Av Tools",
+    "doctype": "Custom Field",
+    "fieldtype": "Link",
+    "label": "Default Item Tax Template",
+    "options": "Item Tax Template",
+    "fetch_from": "",
+    "fetch_if_empty": 0
+  },
+  {
+    "dt": "Purchase Receipt",
+    "fieldname": "default_item_tax_template",
+    "insert_after": "taxes_and_charges",
+    "module": "Av Tools",
+    "doctype": "Custom Field",
+    "fieldtype": "Link",
+    "label": "Default Item Tax Template",
+    "options": "Item Tax Template",
+    "fetch_from": "",
+    "fetch_if_empty": 0
+  },
+  {
+    "dt": "Purchase Invoice",
+    "fieldname": "default_item_tax_template",
+    "insert_after": "taxes_and_charges",
+    "module": "Av Tools",
+    "doctype": "Custom Field",
+    "fieldtype": "Link",
+    "label": "Default Item Tax Template",
+    "options": "Item Tax Template",
+    "fetch_from": "",
+    "fetch_if_empty": 0
+  }
+]

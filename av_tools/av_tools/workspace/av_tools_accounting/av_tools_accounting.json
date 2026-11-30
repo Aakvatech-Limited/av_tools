@@ -11,7 +11,7 @@
  "roles": [],
  "icon": "tool",
  "indicator_color": "blue",
- "content": "[{\"id\":\"title\",\"type\":\"header\",\"data\":{\"text\":\"AV Tools Accounting\",\"col\":12}},{\"id\":\"shortcut_0\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Payment Reconciliation Pro\",\"col\":4}},{\"id\":\"shortcut_1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Bank Clearance Pro\",\"col\":4}},{\"id\":\"shortcut_2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Bank Statement Summary\",\"col\":4}},{\"id\":\"card_0\",\"type\":\"card\",\"data\":{\"card_name\":\"Transactions\",\"col\":4}},{\"id\":\"card_1\",\"type\":\"card\",\"data\":{\"card_name\":\"Masters\",\"col\":4}},{\"id\":\"card_2\",\"type\":\"card\",\"data\":{\"card_name\":\"Financial Reports\",\"col\":4}},{\"id\":\"card_3\",\"type\":\"card\",\"data\":{\"card_name\":\"Customer Statements\",\"col\":4}},{\"id\":\"card_4\",\"type\":\"card\",\"data\":{\"card_name\":\"Settings & Administration\",\"col\":4}}]",
+ "content": "[{\"id\":\"title\",\"type\":\"header\",\"data\":{\"text\":\"AV Tools Accounting\",\"col\":12}},{\"id\":\"shortcut_0\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Payment Reconciliation Pro\",\"col\":4}},{\"id\":\"shortcut_1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Bank Clearance Pro\",\"col\":4}},{\"id\":\"shortcut_2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Bank Statement Summary\",\"col\":4}},{\"id\":\"card_0\",\"type\":\"card\",\"data\":{\"card_name\":\"Transactions\",\"col\":4}},{\"id\":\"card_1\",\"type\":\"card\",\"data\":{\"card_name\":\"Masters\",\"col\":4}},{\"id\":\"card_2\",\"type\":\"card\",\"data\":{\"card_name\":\"Financial Reports\",\"col\":4}},{\"id\":\"card_3\",\"type\":\"card\",\"data\":{\"card_name\":\"Customer Statements\",\"col\":4}},{\"id\":\"card_4\",\"type\":\"card\",\"data\":{\"card_name\":\"Settings & Administration\",\"col\":4}},{\"id\":\"tax_policies\",\"type\":\"card\",\"data\":{\"card_name\":\"Tax Policies\",\"col\":4}}]",
  "links": [
   {
    "type": "Card Break",
@@ -237,6 +237,32 @@
    "label": "Financial Drilldown Rule",
    "link_type": "DocType",
    "link_to": "Financial Drilldown Rule",
+   "hidden": 0
+  },
+  {
+   "type": "Card Break",
+   "label": "Tax Policies",
+   "hidden": 0
+  },
+  {
+   "type": "Link",
+   "label": "Company Tax Policy",
+   "link_type": "DocType",
+   "link_to": "Company Tax Policy",
+   "hidden": 0
+  },
+  {
+   "type": "Link",
+   "label": "Customer Tax Policy",
+   "link_type": "DocType",
+   "link_to": "Customer Tax Policy",
+   "hidden": 0
+  },
+  {
+   "type": "Link",
+   "label": "Supplier Tax Policy",
+   "link_type": "DocType",
+   "link_to": "Supplier Tax Policy",
    "hidden": 0
   }
  ],
