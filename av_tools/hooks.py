@@ -428,3 +428,7 @@ override_doctype_dashboards = {
 # default_log_clearing_doctypes = {
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
+
+# Generic tax policy runs before native validation, without overriding item details.
+for _tax_doctype in ["Quotation","Sales Order","Delivery Note","Sales Invoice","POS Invoice","Supplier Quotation","Purchase Order","Purchase Receipt","Purchase Invoice"]:
+	doc_events.setdefault(_tax_doctype, {})["before_validate"] = "av_tools.tax_policy.service.apply_tax_defaults"
