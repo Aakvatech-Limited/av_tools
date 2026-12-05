@@ -1,0 +1,15 @@
+{
+ "docstatus": 0,
+ "doctype": "Number Card",
+ "document_type": "Company Tax Policy",
+ "filters_json": "[[\"Company Tax Policy\",\"enable_automatic_tax_defaults\",\"=\",1,false]]",
+ "function": "Count",
+ "is_public": 1,
+ "is_standard": 1,
+ "label": "Active Company Tax Policies",
+ "module": "Av Tools",
+ "name": "Active Company Tax Policies",
+ "show_full_number": 1,
+ "show_percentage_stats": 0,
+ "type": "Document Type"
+}

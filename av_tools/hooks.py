@@ -88,7 +88,9 @@ doctype_js = {
 	"Customer": [
 		"authotp/api/customer.js",
 		"sales/customer.js",
+		"public/js/party_tax_policy.js",
 	],
+	"Supplier": "public/js/party_tax_policy.js",
 	"Account": ["av_tools/account.js", "public/js/bank_account_setup.js"],
 	"Quotation": "selling_pricing_engine/sales.js",
 }
@@ -430,5 +432,23 @@ override_doctype_dashboards = {
 # }
 
 # Generic tax policy runs before native validation, without overriding item details.
-for _tax_doctype in ["Quotation","Sales Order","Delivery Note","Sales Invoice","POS Invoice","Supplier Quotation","Purchase Order","Purchase Receipt","Purchase Invoice"]:
-	doc_events.setdefault(_tax_doctype, {})["before_validate"] = "av_tools.tax_policy.service.apply_tax_defaults"
+for _tax_doctype in [
+	"Quotation",
+	"Sales Order",
+	"Delivery Note",
+	"Sales Invoice",
+	"POS Invoice",
+	"Supplier Quotation",
+	"Purchase Order",
+	"Purchase Receipt",
+	"Purchase Invoice",
+]:
+	_dt_events = doc_events.setdefault(_tax_doctype, {})
+	_existing = _dt_events.get("before_validate")
+	if isinstance(_existing, list):
+		if "av_tools.tax_policy.service.apply_tax_defaults" not in _existing:
+			_existing.append("av_tools.tax_policy.service.apply_tax_defaults")
+	elif _existing:
+		_dt_events["before_validate"] = [_existing, "av_tools.tax_policy.service.apply_tax_defaults"]
+	else:
+		_dt_events["before_validate"] = "av_tools.tax_policy.service.apply_tax_defaults"
