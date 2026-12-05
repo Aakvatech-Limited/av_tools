@@ -1,6 +1,5 @@
 {
  "doctype": "Sidebar",
- "modified": "2026-12-04 18:56:00.000000",
  "name": "Av Tools",
  "title": "Av Tools",
  "app": "av_tools",
@@ -176,5 +175,5 @@
    "child": 1
   }
  ],
- "modified": "2026-10-10 11:00:00.000000"
+ "modified": "2026-12-04 18:56:00.000000"
 }

@@ -22,9 +22,17 @@ for (const partyType of ["Customer", "Supplier"]) {
 						const d = r.message;
 						if (!d) return;
 						if (d.enabled) {
-							btn.html(`<span class="indicator green"></span> ${__("Tax Policy (Active)")}`);
+							btn.html(
+								`<span class="indicator green"></span> ${__(
+									"Tax Policy (Active)"
+								)}`
+							);
 						} else {
-							btn.html(`<span class="indicator gray"></span> ${__("Tax Policy (Disabled)")}`);
+							btn.html(
+								`<span class="indicator gray"></span> ${__(
+									"Tax Policy (Disabled)"
+								)}`
+							);
 						}
 					},
 				});
