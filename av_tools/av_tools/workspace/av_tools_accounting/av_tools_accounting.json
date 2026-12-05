@@ -11,7 +11,7 @@
  "roles": [],
  "icon": "tool",
  "indicator_color": "blue",
- "content": "[{\"id\":\"title\",\"type\":\"header\",\"data\":{\"text\":\"AV Tools Accounting\",\"col\":12}},{\"id\":\"shortcut_0\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Payment Reconciliation Pro\",\"col\":4}},{\"id\":\"shortcut_1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Bank Clearance Pro\",\"col\":4}},{\"id\":\"shortcut_2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Bank Statement Summary\",\"col\":4}},{\"id\":\"card_0\",\"type\":\"card\",\"data\":{\"card_name\":\"Transactions\",\"col\":4}},{\"id\":\"card_1\",\"type\":\"card\",\"data\":{\"card_name\":\"Masters\",\"col\":4}},{\"id\":\"card_2\",\"type\":\"card\",\"data\":{\"card_name\":\"Financial Reports\",\"col\":4}},{\"id\":\"card_3\",\"type\":\"card\",\"data\":{\"card_name\":\"Customer Statements\",\"col\":4}},{\"id\":\"card_4\",\"type\":\"card\",\"data\":{\"card_name\":\"Settings & Administration\",\"col\":4}},{\"id\":\"tax_policies\",\"type\":\"card\",\"data\":{\"card_name\":\"Tax Policies\",\"col\":4}}]",
+ "content": "[{\"id\":\"title\",\"type\":\"header\",\"data\":{\"text\":\"AV Tools Accounting\",\"col\":12}},{\"id\":\"nc_company_tp\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Active Company Tax Policies\",\"col\":4}},{\"id\":\"nc_customer_tp\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Active Customer Tax Policies\",\"col\":4}},{\"id\":\"nc_supplier_tp\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Active Supplier Tax Policies\",\"col\":4}},{\"id\":\"shortcut_0\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Payment Reconciliation Pro\",\"col\":4}},{\"id\":\"shortcut_1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Bank Clearance Pro\",\"col\":4}},{\"id\":\"shortcut_2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Bank Statement Summary\",\"col\":4}},{\"id\":\"chart_cust_tp\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Customer Tax Policies by Company\",\"col\":6}},{\"id\":\"chart_supp_tp\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Supplier Tax Policies by Company\",\"col\":6}},{\"id\":\"card_0\",\"type\":\"card\",\"data\":{\"card_name\":\"Transactions\",\"col\":4}},{\"id\":\"card_1\",\"type\":\"card\",\"data\":{\"card_name\":\"Masters\",\"col\":4}},{\"id\":\"card_2\",\"type\":\"card\",\"data\":{\"card_name\":\"Financial Reports\",\"col\":4}},{\"id\":\"card_3\",\"type\":\"card\",\"data\":{\"card_name\":\"Customer Statements\",\"col\":4}},{\"id\":\"card_4\",\"type\":\"card\",\"data\":{\"card_name\":\"Settings & Administration\",\"col\":4}},{\"id\":\"tax_policies\",\"type\":\"card\",\"data\":{\"card_name\":\"Tax Policies\",\"col\":4}}]",
  "links": [
   {
    "type": "Card Break",
@@ -289,11 +289,33 @@
    "color": "Blue"
   }
  ],
- "charts": [],
- "number_cards": [],
+ "charts": [
+  {
+   "chart_name": "Customer Tax Policies by Company",
+   "label": "Customer Tax Policies by Company"
+  },
+  {
+   "chart_name": "Supplier Tax Policies by Company",
+   "label": "Supplier Tax Policies by Company"
+  }
+ ],
+ "number_cards": [
+  {
+   "number_card_name": "Active Company Tax Policies",
+   "label": "Active Company Tax Policies"
+  },
+  {
+   "number_card_name": "Active Customer Tax Policies",
+   "label": "Active Customer Tax Policies"
+  },
+  {
+   "number_card_name": "Active Supplier Tax Policies",
+   "label": "Active Supplier Tax Policies"
+  }
+ ],
  "quick_lists": [],
  "custom_blocks": [],
- "modified": "2026-10-10 11:00:00.000000",
+ "modified": "2026-12-04 18:56:00.000000",
  "owner": "Administrator",
  "modified_by": "Administrator"
 }

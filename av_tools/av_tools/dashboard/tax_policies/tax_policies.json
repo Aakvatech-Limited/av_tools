@@ -1,0 +1,30 @@
+{
+ "cards": [
+  {
+   "card": "Active Company Tax Policies"
+  },
+  {
+   "card": "Active Customer Tax Policies"
+  },
+  {
+   "card": "Active Supplier Tax Policies"
+  }
+ ],
+ "charts": [
+  {
+   "chart": "Customer Tax Policies by Company",
+   "width": "Half"
+  },
+  {
+   "chart": "Supplier Tax Policies by Company",
+   "width": "Half"
+  }
+ ],
+ "dashboard_name": "Tax Policies",
+ "docstatus": 0,
+ "doctype": "Dashboard",
+ "is_default": 0,
+ "is_standard": 1,
+ "module": "Av Tools",
+ "name": "Tax Policies"
+}

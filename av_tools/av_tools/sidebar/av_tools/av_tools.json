@@ -1,5 +1,6 @@
 {
  "doctype": "Sidebar",
+ "modified": "2026-12-04 18:56:00.000000",
  "name": "Av Tools",
  "title": "Av Tools",
  "app": "av_tools",
@@ -136,6 +137,13 @@
    "label": "Manufacturing BOM Variance",
    "link_type": "Dashboard",
    "link_to": "Manufacturing BOM Variance",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Tax Policies",
+   "link_type": "Dashboard",
+   "link_to": "Tax Policies",
    "child": 1
   },
   {

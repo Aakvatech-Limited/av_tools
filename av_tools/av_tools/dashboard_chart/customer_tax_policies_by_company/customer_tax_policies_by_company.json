@@ -1,0 +1,18 @@
+{
+ "chart_name": "Customer Tax Policies by Company",
+ "chart_type": "Group By",
+ "docstatus": 0,
+ "doctype": "Dashboard Chart",
+ "document_type": "Customer Tax Policy",
+ "filters_json": "[[\"Customer Tax Policy\",\"enabled\",\"=\",1,false]]",
+ "group_by_based_on": "company",
+ "group_by_type": "Count",
+ "is_public": 1,
+ "is_standard": 1,
+ "module": "Av Tools",
+ "name": "Customer Tax Policies by Company",
+ "number_of_groups": 10,
+ "timeseries": 0,
+ "type": "Bar",
+ "use_report_chart": 0
+}
