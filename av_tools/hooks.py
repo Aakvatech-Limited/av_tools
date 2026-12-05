@@ -432,7 +432,17 @@ override_doctype_dashboards = {
 # }
 
 # Generic tax policy runs before native validation, without overriding item details.
-for _tax_doctype in ["Quotation","Sales Order","Delivery Note","Sales Invoice","POS Invoice","Supplier Quotation","Purchase Order","Purchase Receipt","Purchase Invoice"]:
+for _tax_doctype in [
+	"Quotation",
+	"Sales Order",
+	"Delivery Note",
+	"Sales Invoice",
+	"POS Invoice",
+	"Supplier Quotation",
+	"Purchase Order",
+	"Purchase Receipt",
+	"Purchase Invoice",
+]:
 	_dt_events = doc_events.setdefault(_tax_doctype, {})
 	_existing = _dt_events.get("before_validate")
 	if isinstance(_existing, list):

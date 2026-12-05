@@ -13,9 +13,7 @@ class TestTaxPolicy(FrappeTestCase):
 		self.company = self._get_or_create_company()
 		self.company_currency = frappe.get_cached_value("Company", self.company, "default_currency")
 		self.other_company = self._get_other_company()
-		self.warehouse = frappe.db.get_value(
-			"Warehouse", {"company": self.company, "is_group": 0}, "name"
-		)
+		self.warehouse = frappe.db.get_value("Warehouse", {"company": self.company, "is_group": 0}, "name")
 		self.tax_account = self._get_tax_account(self.company)
 		self.other_tax_account = self._get_tax_account(self.other_company)
 
@@ -51,9 +49,7 @@ class TestTaxPolicy(FrappeTestCase):
 		)
 
 	def _get_or_create_company(self):
-		company = frappe.db.get_value(
-			"Account", {"account_type": "Tax", "is_group": 0}, "company"
-		)
+		company = frappe.db.get_value("Account", {"account_type": "Tax", "is_group": 0}, "company")
 		if company:
 			return company
 		doc = frappe.get_doc(
@@ -142,7 +138,8 @@ class TestTaxPolicy(FrappeTestCase):
 					"doctype": "Item",
 					"item_code": item_code,
 					"item_name": item_code,
-					"item_group": frappe.db.get_value("Item Group", {"is_group": 0}, "name") or "All Item Groups",
+					"item_group": frappe.db.get_value("Item Group", {"is_group": 0}, "name")
+					or "All Item Groups",
 					"stock_uom": "Nos",
 					"is_stock_item": 0,
 				}
@@ -154,7 +151,9 @@ class TestTaxPolicy(FrappeTestCase):
 		doc.save(ignore_permissions=True)
 		return doc.name
 
-	def _upsert_company_policy(self, enable=1, sales_item=None, sales_taxes=None, purchase_item=None, purchase_taxes=None):
+	def _upsert_company_policy(
+		self, enable=1, sales_item=None, sales_taxes=None, purchase_item=None, purchase_taxes=None
+	):
 		if frappe.db.exists("Company Tax Policy", self.company):
 			doc = frappe.get_doc("Company Tax Policy", self.company)
 		else:
@@ -220,7 +219,9 @@ class TestTaxPolicy(FrappeTestCase):
 	def test_manual_overrides_are_preserved(self):
 		si = self._make_sales_invoice(
 			default_item_tax_template=self.item_vat_0,
-			items=[{"item_code": self.plain_item, "qty": 1, "rate": 100, "item_tax_template": self.item_vat_18}],
+			items=[
+				{"item_code": self.plain_item, "qty": 1, "rate": 100, "item_tax_template": self.item_vat_18}
+			],
 			taxes=[
 				{
 					"charge_type": "On Net Total",
@@ -237,7 +238,9 @@ class TestTaxPolicy(FrappeTestCase):
 		self.assertEqual(si.taxes[0].description, "Manual Tax")
 
 	def test_returns_are_skipped(self):
-		si = self._make_sales_invoice(is_return=1, items=[{"item_code": self.plain_item, "qty": -1, "rate": 100}])
+		si = self._make_sales_invoice(
+			is_return=1, items=[{"item_code": self.plain_item, "qty": -1, "rate": 100}]
+		)
 		self.assertFalse(si.default_item_tax_template)
 		self.assertFalse(si.taxes_and_charges)
 		self.assertFalse(si.items[0].item_tax_template)

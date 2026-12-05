@@ -1,10 +1,11 @@
 """Opt-in tax defaults; native ERPNext remains responsible for calculations."""
-import frappe
-from frappe import _
-from erpnext.stock.get_item_details import get_item_tax_template, _get_item_tax_map
 
-SALES = ["Quotation","Sales Order","Delivery Note","Sales Invoice","POS Invoice"]
-PURCHASE = ["Supplier Quotation","Purchase Order","Purchase Receipt","Purchase Invoice"]
+import frappe
+from erpnext.stock.get_item_details import _get_item_tax_map, get_item_tax_template
+from frappe import _
+
+SALES = ["Quotation", "Sales Order", "Delivery Note", "Sales Invoice", "POS Invoice"]
+PURCHASE = ["Supplier Quotation", "Purchase Order", "Purchase Receipt", "Purchase Invoice"]
 
 
 def validate_policy(doc):
