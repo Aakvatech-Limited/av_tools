@@ -34,4 +34,3 @@ jobs:
     with:
       task: ${{ inputs.task }}
       base-sha: ${{ inputs.base-sha }}
-      pr-number: ${{ inputs.pr-number }}
