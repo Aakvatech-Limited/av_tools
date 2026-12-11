@@ -289,7 +289,7 @@ def get_salary_slip_preview(
 	# has no include, import or extends. Only context values vary.
 	# nosemgrep: frappe-semgrep-rules.rules.security.frappe-ssti
 	return frappe.render_template(
-		"av_tools/av_tools/page/salary_calculator/salary_slip_preview.html",
+		"av_tools/templates/includes/salary_slip_preview.html",
 		{
 			"employee": employee or "",
 			"employee_name": emp.employee_name if emp else "",
