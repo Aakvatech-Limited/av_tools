@@ -1,3 +1,7 @@
 # Trip Sheet migration (v16)
 
 Requires Frappe, ERPNext and HRMS v16 on the target site. Upgrade csf_tz to v16 before migrating av_tools; do not run the v15 DocType exports alongside this feature. Back up the site and verify all three existing tables and record counts before and after migrate. Names and business fieldnames are unchanged. Verify the Logistic Master role exists and assign it to the operator; no role assignment is automatic. Open AV Tools > Logistics > Trip Sheet, create a trip, select references the operator can read, save, set Completed and enter end KM and fuel, then submit. Dashboard counts exclude cancelled records; monthly completion uses end_time and excludes records without a date. No monetary aggregation. Test role access, existing record ownership, dashboard render and counts, clean install and upgrade before production. No fleet management dependencies are intended.
+
+## Operational reports
+
+Open Logistics Reports on Trip Sheet Operations or the Logistics sidebar. Select a start-date range and optional vehicle, employee, transporter type and status. Completed-trip measures omit invalid readings and use a weighted distance/fuel ratio, not an average of trip ratios. Fuel is shown in recorded units until a site-wide unit convention is confirmed. External drivers are grouped by their recorded names (same-name drivers cannot be distinguished). Reference tracking excludes missing or inaccessible linked records. Test reports as Logistic Master and as a user without permission. See backlog TRIP-01.
