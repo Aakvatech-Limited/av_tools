@@ -1,0 +1,107 @@
+{
+ "doctype": "Workspace",
+ "name": "Trip Sheet Operations",
+ "title": "Trip Sheet Operations",
+ "label": "Trip Sheet Operations",
+ "module": "Av Tools",
+ "standard": 1,
+ "public": 1,
+ "is_hidden": 0,
+ "roles": [
+  {
+   "role": "Logistic Master"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "icon": "truck",
+ "content": "[{\"id\":\"trip_title\",\"type\":\"header\",\"data\":{\"text\":\"Trip Sheet Operations\",\"col\":12}},{\"id\":\"trip_shortcut_0\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Trip Sheet\",\"col\":4}},{\"id\":\"trip_shortcut_1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Trip Sheet Operations Dashboard\",\"col\":4}},{\"id\":\"trip_reports\",\"type\":\"card\",\"data\":{\"card_name\":\"Logistics Reports\",\"col\":12}},{\"id\":\"trip_card_0\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Draft Trips\",\"col\":4}},{\"id\":\"trip_card_1\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Trips in Transit\",\"col\":4}},{\"id\":\"trip_card_2\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Completed Trips\",\"col\":4}},{\"id\":\"trip_chart_0\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Trips by Status\",\"col\":12}},{\"id\":\"trip_chart_1\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Completed Trip Trend\",\"col\":12}}]",
+ "shortcuts": [
+  {
+   "type": "DocType",
+   "link_to": "Trip Sheet",
+   "label": "Trip Sheet",
+   "doc_view": "List",
+   "color": "Blue"
+  },
+  {
+   "type": "Dashboard",
+   "link_to": "Trip Sheet Operations",
+   "label": "Trip Sheet Operations Dashboard",
+   "color": "Blue"
+  }
+ ],
+ "links": [
+  {
+   "type": "Card Break",
+   "label": "Logistics Reports",
+   "hidden": 0
+  },
+  {
+   "type": "Link",
+   "label": "Trip Sheet Register",
+   "link_type": "Report",
+   "link_to": "Trip Sheet Register",
+   "hidden": 0,
+   "is_query_report": 1,
+   "report_ref_doctype": "Trip Sheet"
+  },
+  {
+   "type": "Link",
+   "label": "Vehicle Performance Summary",
+   "link_type": "Report",
+   "link_to": "Vehicle Performance Summary",
+   "hidden": 0,
+   "is_query_report": 1,
+   "report_ref_doctype": "Trip Sheet"
+  },
+  {
+   "type": "Link",
+   "label": "Driver Performance Summary",
+   "link_type": "Report",
+   "link_to": "Driver Performance Summary",
+   "hidden": 0,
+   "is_query_report": 1,
+   "report_ref_doctype": "Trip Sheet"
+  },
+  {
+   "type": "Link",
+   "label": "Trip Reference Tracking",
+   "link_type": "Report",
+   "link_to": "Trip Reference Tracking",
+   "hidden": 0,
+   "is_query_report": 1,
+   "report_ref_doctype": "Trip Sheet"
+  }
+ ],
+ "charts": [
+  {
+   "chart_name": "Trips by Status",
+   "label": "Trips by Status"
+  },
+  {
+   "chart_name": "Completed Trip Trend",
+   "label": "Completed Trip Trend"
+  }
+ ],
+ "number_cards": [
+  {
+   "number_card_name": "Draft Trips",
+   "label": "Draft Trips"
+  },
+  {
+   "number_card_name": "Trips in Transit",
+   "label": "Trips in Transit"
+  },
+  {
+   "number_card_name": "Completed Trips",
+   "label": "Completed Trips"
+  }
+ ],
+ "quick_lists": [],
+ "custom_blocks": [],
+ "modified": "2026-12-15 13:15:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator"
+}

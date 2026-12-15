@@ -1,0 +1,29 @@
+{
+ "doctype": "Dashboard",
+ "name": "Trip Sheet Operations",
+ "dashboard_name": "Trip Sheet Operations",
+ "module": "Av Tools",
+ "is_standard": 1,
+ "is_default": 0,
+ "cards": [
+  {
+   "card": "Draft Trips"
+  },
+  {
+   "card": "Trips in Transit"
+  },
+  {
+   "card": "Completed Trips"
+  }
+ ],
+ "charts": [
+  {
+   "chart": "Trips by Status",
+   "width": "Full"
+  },
+  {
+   "chart": "Completed Trip Trend",
+   "width": "Full"
+  }
+ ]
+}

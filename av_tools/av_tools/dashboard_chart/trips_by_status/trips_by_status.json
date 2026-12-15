@@ -1,0 +1,18 @@
+{
+ "doctype": "Dashboard Chart",
+ "document_type": "Trip Sheet",
+ "module": "Av Tools",
+ "is_public": 1,
+ "is_standard": 1,
+ "docstatus": 0,
+ "use_report_chart": 0,
+ "type": "Bar",
+ "name": "Trips by Status",
+ "chart_name": "Trips by Status",
+ "chart_type": "Group By",
+ "group_by_based_on": "status",
+ "group_by_type": "Count",
+ "number_of_groups": 3,
+ "timeseries": 0,
+ "filters_json": "[[\"Trip Sheet\",\"docstatus\",\"<\",2,false]]"
+}
