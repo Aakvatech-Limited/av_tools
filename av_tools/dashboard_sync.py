@@ -22,6 +22,7 @@ def execute():
 		sync_module(module)
 	validate_dashboard("Manufacturing BOM Variance")
 	validate_dashboard("Sales Manager Pricing")
+	validate_dashboard("Trip Sheet Operations")
 
 
 def sync_module(module):
@@ -29,32 +30,38 @@ def sync_module(module):
 
 	for doctype, directory in STANDARD_ASSETS:
 		root = module_path / directory
-		if not root.is_dir():
+		if doctype == "Dashboard" and (module_path / f"{module}_dashboard").is_dir():
+			_sync_directory(doctype, module_path / f"{module}_dashboard")
+		_sync_directory(doctype, root)
+
+
+def _sync_directory(doctype, root):
+	if not root.is_dir():
+		return
+
+	for folder in sorted(root.iterdir()):
+		if not folder.is_dir():
+			continue
+		path = folder / (folder.name + ".json")
+		if not path.is_file():
 			continue
 
-		for folder in sorted(root.iterdir()):
-			if not folder.is_dir():
-				continue
-			path = folder / (folder.name + ".json")
-			if not path.is_file():
-				continue
+		# Only import missing records. Existing site customizations are
+		# retained; do not use force to overwrite them during every migrate.
+		with path.open(encoding="utf-8") as source:
+			data = json.load(source)
 
-			# Only import missing records. Existing site customizations are
-			# retained; do not use force to overwrite them during every migrate.
-			with path.open(encoding="utf-8") as source:
-				data = json.load(source)
+		if data.get("doctype") != doctype or not data.get("is_standard"):
+			continue
 
-			if data.get("doctype") != doctype or not data.get("is_standard"):
-				continue
+		name = data.get("name")
+		if not name:
+			frappe.throw("Missing name in standard asset: " + str(path))
 
-			name = data.get("name")
-			if not name:
-				frappe.throw("Missing name in standard asset: " + str(path))
-
+		if not frappe.db.exists(doctype, name):
+			import_file_by_path(str(path), force=True, ignore_version=True)
 			if not frappe.db.exists(doctype, name):
-				import_file_by_path(str(path), force=True, ignore_version=True)
-				if not frappe.db.exists(doctype, name):
-					frappe.throw("Could not synchronize " + doctype + ": " + name)
+				frappe.throw("Could not synchronize " + doctype + ": " + name)
 
 
 def validate_dashboard(name):

@@ -173,7 +173,36 @@
    "link_type": "DocType",
    "link_to": "Supplier Tax Policy",
    "child": 1
+  },
+  {
+   "type": "Section Break",
+   "label": "Logistics",
+   "child": 0,
+   "indent": 1,
+   "collapsible": 1,
+   "keep_closed": 0
+  },
+  {
+   "type": "Link",
+   "label": "Trip Sheet",
+   "link_type": "DocType",
+   "link_to": "Trip Sheet",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Trip Sheet Operations",
+   "link_type": "Workspace",
+   "link_to": "Trip Sheet Operations",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Trip Sheet Operations Dashboard",
+   "link_type": "Dashboard",
+   "link_to": "Trip Sheet Operations",
+   "child": 1
   }
  ],
- "modified": "2026-12-04 18:56:00.000000"
+ "modified": "2026-12-15 13:00:00.000000"
 }

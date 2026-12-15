@@ -1,0 +1,18 @@
+{
+ "doctype": "Dashboard Chart",
+ "document_type": "Trip Sheet",
+ "module": "Av Tools",
+ "is_public": 1,
+ "is_standard": 1,
+ "docstatus": 0,
+ "use_report_chart": 0,
+ "type": "Bar",
+ "name": "Completed Trip Trend",
+ "chart_name": "Completed Trip Trend",
+ "chart_type": "Count",
+ "timeseries": 1,
+ "based_on": "end_time",
+ "time_interval": "Monthly",
+ "timespan": "Last Year",
+ "filters_json": "[[\"Trip Sheet\",\"docstatus\",\"<\",2,false],[\"Trip Sheet\",\"status\",\"=\",\"Completed\",false]]"
+}

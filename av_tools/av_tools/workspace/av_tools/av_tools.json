@@ -11,7 +11,7 @@
  "roles": [],
  "icon": "tool",
  "indicator_color": "blue",
- "content": "[{\"id\":\"title\",\"type\":\"header\",\"data\":{\"text\":\"AV Tools\",\"col\":12}},{\"id\":\"shortcut_0\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Payment Reconciliation Pro\",\"col\":4}},{\"id\":\"shortcut_1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Special Closing Balance\",\"col\":4}},{\"id\":\"shortcut_2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Temporary Role Access Request\",\"col\":4}},{\"id\":\"domain_0\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"AV Tools Accounting\",\"col\":4}},{\"id\":\"domain_1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"AV Tools Stock and Manufacturing\",\"col\":4}},{\"id\":\"domain_2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"AV Tools People and Payroll\",\"col\":4}},{\"id\":\"domain_3\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"AV Tools Administration\",\"col\":4}},{\"id\":\"domain_4\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Weigh Bridge\",\"col\":4}},{\"id\":\"domain_5\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Compliance\",\"col\":4}},{\"id\":\"domain_6\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Feedback\",\"col\":4}},{\"id\":\"domain_7\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"AuthOTP\",\"col\":4}},{\"id\":\"domain_8\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"AI Integration\",\"col\":4}},{\"id\":\"domain_9\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Google Chat Conversations\",\"col\":4}}]",
+ "content": "[{\"id\":\"title\",\"type\":\"header\",\"data\":{\"text\":\"AV Tools\",\"col\":12}},{\"id\":\"shortcut_0\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Payment Reconciliation Pro\",\"col\":4}},{\"id\":\"shortcut_1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Special Closing Balance\",\"col\":4}},{\"id\":\"shortcut_2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Temporary Role Access Request\",\"col\":4}},{\"id\":\"domain_0\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"AV Tools Accounting\",\"col\":4}},{\"id\":\"domain_1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"AV Tools Stock and Manufacturing\",\"col\":4}},{\"id\":\"domain_2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"AV Tools People and Payroll\",\"col\":4}},{\"id\":\"domain_3\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"AV Tools Administration\",\"col\":4}},{\"id\":\"domain_4\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Weigh Bridge\",\"col\":4}},{\"id\":\"domain_5\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Compliance\",\"col\":4}},{\"id\":\"domain_6\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Feedback\",\"col\":4}},{\"id\":\"domain_7\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"AuthOTP\",\"col\":4}},{\"id\":\"domain_8\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"AI Integration\",\"col\":4}},{\"id\":\"domain_9\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Google Chat Conversations\",\"col\":4}},{\"id\":\"trip_operations\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Trip Sheet Operations\",\"col\":4}}]",
  "links": [],
  "shortcuts": [
   {
@@ -94,13 +94,19 @@
    "url": "/desk/google-chat-conversations",
    "label": "Google Chat Conversations",
    "color": "Grey"
+  },
+  {
+   "type": "URL",
+   "url": "/desk/trip-sheet-operations",
+   "label": "Trip Sheet Operations",
+   "color": "Grey"
   }
  ],
  "charts": [],
  "number_cards": [],
  "quick_lists": [],
  "custom_blocks": [],
- "modified": "2026-10-10 11:00:00.000000",
+ "modified": "2026-12-15 13:00:00.000000",
  "owner": "Administrator",
  "modified_by": "Administrator"
 }

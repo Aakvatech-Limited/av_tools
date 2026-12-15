@@ -1,0 +1,15 @@
+{
+ "doctype": "Number Card",
+ "name": "Draft Trips",
+ "label": "Draft Trips",
+ "module": "Av Tools",
+ "document_type": "Trip Sheet",
+ "filters_json": "[[\"Trip Sheet\",\"docstatus\",\"<\",2,false],[\"Trip Sheet\",\"status\",\"=\",\"Draft\",false]]",
+ "function": "Count",
+ "type": "Document Type",
+ "is_standard": 1,
+ "is_public": 1,
+ "show_full_number": 1,
+ "show_percentage_stats": 0,
+ "docstatus": 0
+}
