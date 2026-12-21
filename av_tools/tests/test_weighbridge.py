@@ -158,3 +158,28 @@ class TestWeighbridgeTicketFlow(IntegrationTestCase):
 		other_order.name = "SO-OTHER"
 		other_order.weighbridge_ticket = ticket.name
 		self.assertRaises(frappe.ValidationError, validate_weighbridge_ticket, other_order)
+
+
+class TestWeighbridgeOrderPricing(IntegrationTestCase):
+	def test_order_rate_not_price_list_rate_on_ticket_save(self):
+		settings = frappe.get_single("Weighbridge Settings")
+		settings.enable_ticket_pricing = 1
+		settings.save()
+
+		so = make_sales_order(qty=5)
+		so.items[0].price_list_rate = 50
+		so.items[0].rate = 45
+		so.items[0].discount_percentage = 10
+		so.save()
+		so.reload()
+
+		ticket = frappe.get_doc("Weighbridge Ticket", create_weighbridge_ticket(so.name, "Sales Order"))
+		ticket.items[0].qty = 3
+		ticket.items[0].rate = 999
+		ticket.save()
+		ticket.reload()
+		self.assertEqual(ticket.items[0].so_detail, so.items[0].name)
+		self.assertEqual(ticket.items[0].rate, so.items[0].rate)
+		self.assertEqual(ticket.items[0].amount, 3 * so.items[0].rate)
+		self.assertEqual(ticket.total_amount, ticket.items[0].amount)
+		self.assertEqual(ticket.currency, so.currency)

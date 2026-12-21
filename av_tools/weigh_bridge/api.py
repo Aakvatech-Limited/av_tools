@@ -2,6 +2,8 @@ import frappe
 from frappe import _
 from frappe.utils import flt
 
+from av_tools.weigh_bridge.pricing import calculate_ticket_prices, get_ticket_order, resolve_order_rows
+
 ALLOWED_REFERENCE_DOCTYPES = {
 	"Sales Invoice",
 	"Delivery Note",
@@ -55,6 +57,11 @@ def _apply_ticket_items_to_target(target_doc, ticket_doc):
 	if not ticket_items:
 		frappe.throw(_("Selected Weighbridge Ticket has no items."))
 
+	order_rows = {}
+	if ticket_doc.document_type == "Sales Order" and ticket_doc.document_reference:
+		order = get_ticket_order(ticket_doc)
+		order_rows = {source.name: row for row, source in resolve_order_rows(ticket_doc, order)}
+
 	ticket_by_item_code = {}
 	for row in ticket_items:
 		item_code = (row.get("item_code") or "").strip()
@@ -73,6 +80,9 @@ def _apply_ticket_items_to_target(target_doc, ticket_doc):
 	for row in target_doc.get("items") or []:
 		item_code = (row.get("item_code") or "").strip()
 		matches = ticket_by_item_code.get(item_code) if item_code else None
+		if order_rows:
+			linked = order_rows.get(row.get("so_detail"))
+			matches = [linked] if linked and linked in (matches or []) else None
 		if not matches:
 			if item_code:
 				is_stock_item = frappe.db.get_value("Item", item_code, "is_stock_item")
@@ -80,7 +90,8 @@ def _apply_ticket_items_to_target(target_doc, ticket_doc):
 					kept_rows.append(row)
 			continue
 
-		ticket_row = matches.pop(0)
+		ticket_row = matches[0]
+		ticket_by_item_code[item_code].remove(ticket_row)
 		if flt(ticket_row.get("qty_in_kg")):
 			# Convert from kg to the row's existing uom (keep uom to satisfy previous-doc validation).
 			if row.get("uom") and row.uom.lower() != "kg":
@@ -105,6 +116,11 @@ def _apply_ticket_items_to_target(target_doc, ticket_doc):
 			row.weighbridge_ticket = ticket_doc.name
 
 		kept_rows.append(row)
+
+	# An order row omitted by ERPNext (e.g. fully billed) must not become an unlinked,
+	# Price List-priced invoice row.
+	if order_rows and any(ticket_by_item_code.values()):
+		frappe.throw(_("Some Sales Order items on the ticket cannot be mapped to the invoice."))
 
 	# Add remaining ticket items that didn't exist on mapped target.
 	for pending_rows in ticket_by_item_code.values():
@@ -172,6 +188,7 @@ def make_target_from_ticket(source_name: str):
 		frappe.throw(_("Target Doctype is required."))
 
 	ticket = frappe.get_doc("Weighbridge Ticket", source_name)
+	ticket.check_permission("read")
 	if ticket.docstatus != 1:
 		frappe.throw(_("Weighbridge Ticket must be submitted."))
 
@@ -238,6 +255,28 @@ def make_target_from_ticket(source_name: str):
 
 	if target.doctype == "Sales Invoice":
 		target.run_method("set_po_nos")
+		if source_type == "Sales Order" and source_name:
+			order = get_ticket_order(ticket)
+			sources = {row.name: row for row in order.items}
+			for row in target.items:
+				if row.get("weighbridge_ticket") != ticket.name:
+					continue
+				source = sources.get(row.get("so_detail"))
+				if not source:
+					frappe.throw(_("A ticket-controlled invoice row is missing its Sales Order Item."))
+				# Keep the original pricing block, including zero rate, discount and margin.
+				for field in (
+					"price_list_rate",
+					"rate",
+					"discount_percentage",
+					"discount_amount",
+					"margin_type",
+					"margin_rate_or_amount",
+					"rate_with_margin",
+					"pricing_rules",
+				):
+					if row.meta.has_field(field):
+						row.set(field, source.get(field))
 	target.run_method("calculate_taxes_and_totals")
 
 	return target
@@ -290,6 +329,7 @@ def get_reference_items(document_type: str | None = None, document_reference: st
 				"item_name": row.get("item_name"),
 				"description": row.get("description"),
 				"uom": row.get("uom"),
+				"so_detail": row.name if document_type == "Sales Order" else None,
 			}
 		)
 
@@ -307,6 +347,7 @@ def get_ticket_items(ticket: str, doctype: str | None = None, document_name: str
 		frappe.throw(_("Weighbridge Ticket is required."))
 
 	doc = frappe.get_doc("Weighbridge Ticket", ticket)
+	doc.check_permission("read")
 	if doc.docstatus != 1:
 		frappe.throw(_("Weighbridge Ticket must be submitted."))
 
@@ -329,6 +370,13 @@ def get_ticket_items(ticket: str, doctype: str | None = None, document_name: str
 	):
 		frappe.throw(_("Weighbridge Ticket belongs to another document."))
 
+	so_name = None
+	so_details = {}
+	if doc.document_type == "Sales Order" and doc.document_reference:
+		so = get_ticket_order(doc)
+		so_name = so.name
+		so_details = {row.name: source for row, source in resolve_order_rows(doc, so)}
+
 	if document_name and doctype and frappe.db.exists(doctype, document_name) and not is_source_request:
 		if doc.document_type:
 			allowed_targets = ALLOWED_TARGETS_BY_SOURCE.get(doc.document_type, set())
@@ -349,19 +397,6 @@ def get_ticket_items(ticket: str, doctype: str | None = None, document_name: str
 		doc.target_document_type = doctype
 		doc.target_document_reference = document_name
 
-	so_name = None
-	so_details_by_item_code = {}
-	if doc.document_type == "Sales Order" and doc.document_reference:
-		so_name = doc.document_reference
-		so = frappe.get_doc("Sales Order", so_name)
-		so.check_permission("read")
-		for row in so.get("items") or []:
-			item_code = (row.get("item_code") or "").strip()
-			so_detail = row.get("name")
-			if not item_code or not so_detail:
-				continue
-			so_details_by_item_code.setdefault(item_code, []).append(so_detail)
-
 	items = []
 	for row in doc.items or []:
 		item_code = row.item_code
@@ -376,9 +411,7 @@ def get_ticket_items(ticket: str, doctype: str | None = None, document_name: str
 		}
 		if so_name:
 			item["sales_order"] = so_name
-			details = so_details_by_item_code.get(item_code) or []
-			if details:
-				item["so_detail"] = details.pop(0)
+			item["so_detail"] = so_details[row.name].name
 		items.append(item)
 
 	return {
@@ -403,6 +436,8 @@ def create_weighbridge_ticket(source_name: str, source_doctype: str):
 	if not source_name or not source_doctype:
 		frappe.throw(_("Source Name and Doctype are required."))
 
+	if source_doctype not in ALLOWED_REFERENCE_DOCTYPES:
+		frappe.throw(_("Unsupported source doctype: {0}").format(source_doctype))
 	doc = frappe.get_doc(source_doctype, source_name)
 	doc.check_permission("read")
 
@@ -429,6 +464,31 @@ def create_weighbridge_ticket(source_name: str, source_doctype: str):
 		child.item_name = row.get("item_name")
 		child.description = row.get("description")
 		child.uom = row.get("uom")
+		if source_doctype == "Sales Order":
+			child.so_detail = row.name
 
 	ticket.insert(ignore_permissions=True)
 	return ticket.name
+
+
+@frappe.whitelist()
+def preview_ticket_prices(ticket: str):
+	data = frappe.parse_json(ticket)
+	if data.get("doctype") != "Weighbridge Ticket":
+		frappe.throw(_("Only Weighbridge Ticket pricing is supported."))
+	doc = frappe.get_doc(data)
+	if doc.name and frappe.db.exists("Weighbridge Ticket", doc.name):
+		saved = frappe.get_doc("Weighbridge Ticket", doc.name)
+		saved.check_permission("write")
+		if saved.docstatus != 0:
+			frappe.throw(_("Only draft tickets can be priced."))
+	else:
+		doc.check_permission("create")
+	doc.check_permission("write" if not doc.is_new() else "create")
+	if not frappe.get_single("Weighbridge Settings").get("enable_ticket_pricing"):
+		return {"enabled": False}
+	if doc.company:
+		frappe.get_doc("Company", doc.company).check_permission("read")
+	if doc.customer:
+		frappe.get_doc("Customer", doc.customer).check_permission("read")
+	return calculate_ticket_prices(doc)
