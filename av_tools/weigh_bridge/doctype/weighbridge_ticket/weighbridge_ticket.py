@@ -6,6 +6,8 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import flt
 
+from av_tools.weigh_bridge.pricing import apply_ticket_prices, resolve_order_rows
+
 ALLOWED_REFERENCE_DOCTYPES = {
 	"Sales Invoice",
 	"Delivery Note",
@@ -37,6 +39,7 @@ class WeighbridgeTicket(Document):
 	def validate(self):
 		self.validate_target_mapping()
 		self.validate_items_against_reference()
+		apply_ticket_prices(self)
 
 	def on_submit(self):
 		self.update_reference_document_quantities()
@@ -159,6 +162,11 @@ class WeighbridgeTicket(Document):
 
 		if reference_doc.meta.is_submittable and reference_doc.docstatus == 0:
 			reference_doc.check_permission("write")
+			if self.document_type == "Sales Order":
+				for ticket_row, source in resolve_order_rows(self, reference_doc):
+					source.qty = ticket_row.qty
+				reference_doc.save()
+				return
 			for row in reference_items:
 				item_code = (row.get("item_code") or "").strip()
 				if item_code in ticket_qty:
