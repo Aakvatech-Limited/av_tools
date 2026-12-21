@@ -1,5 +1,8 @@
 import frappe
+from frappe import _
 from frappe.utils import flt
+
+from av_tools.weigh_bridge.pricing import get_ticket_order, order_rate, resolve_order_rows
 
 
 def _get_qty_by_item(rows):
@@ -52,6 +55,23 @@ def validate_weighbridge_ticket(doc, method=None):
 		if not rows or is_source_doc:
 			continue
 
+		if (
+			doc.doctype in ("Sales Invoice", "Delivery Note")
+			and ticket.document_type == "Sales Order"
+			and ticket.document_reference
+			and frappe.get_single("Weighbridge Settings").get("enable_ticket_pricing")
+		):
+			order = get_ticket_order(ticket)
+			allowed = {source.name: source for _ticket_row, source in resolve_order_rows(ticket, order)}
+			for row in rows:
+				source = allowed.get(row.get("so_detail"))
+				if not source or source.item_code != row.item_code or doc.currency != order.currency:
+					frappe.throw(_("Row {0}: use the Sales Order Item and currency linked to the ticket.").format(row.idx))
+				if flt(row.rate, row.precision("rate")) != flt(order_rate(row, source), row.precision("rate")):
+					frappe.throw(
+						_("Row {0}: the rate must match the agreed Sales Order Item rate.").format(row.idx)
+					)
+
 		ticket_qty = _get_qty_by_item(ticket.get("items"))
 		used_qty = {}
 		for row in rows:
@@ -67,3 +87,4 @@ def validate_weighbridge_ticket(doc, method=None):
 				frappe.throw(
 					f"Weighbridge Ticket {ticket_name}: {code} quantity {qty} exceeds ticket quantity {ticket_qty[code]}."
 				)
+
