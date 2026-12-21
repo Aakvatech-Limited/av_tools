@@ -174,6 +174,51 @@ const add_create_buttons = (frm) => {
 	});
 };
 
+// Coalesce rapid weight/item changes and ignore responses for an older draft state.
+const schedule_ticket_pricing = (frm) => {
+	if (frm.doc.docstatus !== 0) return;
+	const revision = (frm._pricing_revision || 0) + 1;
+	frm._pricing_revision = revision;
+	clearTimeout(frm._pricing_timer);
+	frm._pricing_timer = setTimeout(() => {
+		if (frm.doc.docstatus !== 0 || !frm.doc.company) return;
+		if (frm.doc.document_type === "Sales Order" && !frm.doc.document_reference) return;
+		if ((frm.doc.items || []).some((row) => !row.item_code || !row.uom)) return;
+		const snapshot = JSON.stringify(frm.doc);
+		frappe.call({
+			method: "av_tools.weigh_bridge.api.preview_ticket_prices",
+			args: { ticket: snapshot },
+			callback: (r) => {
+				if (revision !== frm._pricing_revision || frm.doc.docstatus !== 0 ||
+					JSON.stringify(frm.doc) !== snapshot || !r.message) return;
+				const result = r.message;
+				if (!result.enabled) return;
+				let changed = false;
+				const update = (doc, field, value) => {
+					if ((doc[field] ?? null) !== (value ?? null)) {
+						doc[field] = value;
+						changed = true;
+					}
+				};
+				const byName = new Map(result.items.map((row) => [row.name, row]));
+				(frm.doc.items || []).forEach((row) => {
+					const values = byName.get(row.name) || {};
+					["so_detail", "rate", "amount"].forEach((field) => update(row, field, values[field]));
+					update(row, "currency", result.currency);
+				});
+				["currency", "selling_price_list", "total_amount", "custom_total_amount"].forEach((field) => {
+					if (frm.fields_dict[field] && Object.prototype.hasOwnProperty.call(result, field)) {
+						update(frm.doc, field, result[field]);
+						frm.refresh_field(field);
+					}
+				});
+				frm.refresh_field("items");
+				if (changed) frm.dirty();
+			},
+		});
+	}, 250);
+};
+
 const apply_reference_items = (frm, items) => {
 	frm.clear_table("items");
 
@@ -189,6 +234,7 @@ const apply_reference_items = (frm, items) => {
 		}
 		const child = frm.add_child("items");
 		child.item_code = row.item_code;
+		child.so_detail = row.so_detail || null;
 		if (row.item_name) {
 			child.item_name = row.item_name;
 		}
@@ -205,6 +251,7 @@ const apply_reference_items = (frm, items) => {
 
 	frm.refresh_field("items");
 	toggle_read_buttons(frm);
+	schedule_ticket_pricing(frm);
 };
 
 const apply_reference_party = (frm, referenceData) => {
@@ -230,6 +277,8 @@ const load_reference_items = (frm) => {
 		return;
 	}
 
+	const documentType = frm.doc.document_type;
+	const documentReference = frm.doc.document_reference;
 	frappe.call({
 		method: "av_tools.weigh_bridge.api.get_reference_items",
 		args: {
@@ -237,12 +286,16 @@ const load_reference_items = (frm) => {
 			document_reference: frm.doc.document_reference,
 		},
 		callback: (r) => {
+			if (frm.doc.document_type !== documentType || frm.doc.document_reference !== documentReference) return;
 			if (!r.message) {
 				frappe.msgprint(__("Unable to load items from reference document."));
 				return;
 			}
-			apply_reference_party(frm, r.message);
-			apply_reference_items(frm, r.message.items || []);
+			Promise.resolve(apply_reference_party(frm, r.message)).then(() => {
+				if (frm.doc.document_type === documentType && frm.doc.document_reference === documentReference) {
+					apply_reference_items(frm, r.message.items || []);
+				}
+			});
 		},
 	});
 };
@@ -476,7 +529,12 @@ frappe.ui.form.on("Weighbridge Ticket", {
 		toggle_read_buttons(frm);
 		add_create_buttons(frm);
 		auto_load_reference_items(frm);
+		frm.set_query("selling_price_list", () => ({ filters: { selling: 1, enabled: 1 } }));
+		schedule_ticket_pricing(frm);
 	},
+	selling_price_list: schedule_ticket_pricing,
+	posting_date: schedule_ticket_pricing,
+	customer: schedule_ticket_pricing,
 	document_type(frm) {
 		if (frm.doc.docstatus === 1) return;
 
@@ -500,6 +558,7 @@ frappe.ui.form.on("Weighbridge Ticket", {
 	},
 	items_remove(frm) {
 		toggle_read_buttons(frm);
+		schedule_ticket_pricing(frm);
 	},
 	items_on_form_rendered(frm) {
 		toggle_read_buttons(frm);
@@ -548,12 +607,18 @@ frappe.ui.form.on("Weighbridge Ticket", {
 });
 
 frappe.ui.form.on("Weighbridge Ticket Item", {
+	item_code: schedule_ticket_pricing,
+	qty: schedule_ticket_pricing,
+	items_remove: schedule_ticket_pricing,
 	uom(frm, cdt, cdn) {
 		if (frm.doc.docstatus === 1) return;
 		const row = locals[cdt][cdn];
 		if (!row) return;
 		const kgQty = flt(row.qty_in_kg || 0);
-		if (!kgQty) return;
+		if (!kgQty) {
+			schedule_ticket_pricing(frm);
+			return;
+		}
 		get_kg_to_uom_factor(row.uom).then((factor) => {
 			frappe.model.set_value(cdt, cdn, "qty", kgQty * flt(factor || 1));
 		});
