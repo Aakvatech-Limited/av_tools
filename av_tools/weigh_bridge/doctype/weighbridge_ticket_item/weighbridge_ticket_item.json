@@ -13,7 +13,11 @@
   "column_break_xlxw",
   "qty_in_kg",
   "qty",
-  "uom"
+  "uom",
+  "so_detail",
+  "rate",
+  "amount",
+  "currency"
  ],
  "fields": [
   {
@@ -62,6 +66,36 @@
   {
    "fieldname": "column_break_xlxw",
    "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "so_detail",
+   "fieldtype": "Data",
+   "label": "Sales Order Item",
+   "read_only": 1,
+   "no_copy": 0
+  },
+  {
+   "fieldname": "rate",
+   "fieldtype": "Currency",
+   "label": "Rate",
+   "options": "currency",
+   "read_only": 1,
+   "precision": "6"
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "Amount",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "hidden": 1,
+   "read_only": 1
   }
  ],
  "istable": 1,
