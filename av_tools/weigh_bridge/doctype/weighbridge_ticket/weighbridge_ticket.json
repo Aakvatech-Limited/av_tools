@@ -34,6 +34,10 @@
   "gross_time",
   "section_break_items",
   "items",
+  "section_break_pricing",
+  "selling_price_list",
+  "currency",
+  "total_amount",
   "amended_from"
  ],
  "fields": [
@@ -223,6 +227,32 @@
    "print_hide": 1,
    "read_only": 1,
    "search_index": 1
+  },
+  {
+   "fieldname": "section_break_pricing",
+   "fieldtype": "Section Break",
+   "label": "Pricing"
+  },
+  {
+   "fieldname": "selling_price_list",
+   "fieldtype": "Link",
+   "label": "Selling Price List",
+   "options": "Price List",
+   "read_only_depends_on": "eval:doc.document_type == 'Sales Order' && doc.document_reference"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_amount",
+   "fieldtype": "Currency",
+   "label": "Ticket Amount (Qty × Rate)",
+   "options": "currency",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 1,
