@@ -69,6 +69,10 @@ Both features use only the standard **System Manager**, **Accounts Manager** and
 **Accounts User** roles, plus existing document/company permissions. No custom
 roles are created. See the [migration and validation notes](docs/bank_transaction_tools.md).
 
+### IFRS 18 financial report template (v16)
+
+A migration-safe native Profit and Loss Statement template with supplementary Account Categories and explicit classification review. See the [installation, account mapping and acceptance guide](docs/ifrs18-financial-report-template.md).
+
 ### License
 
 mit

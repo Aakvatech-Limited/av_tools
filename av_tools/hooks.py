@@ -161,6 +161,7 @@ after_migrate = [
 	"av_tools.patches.v1_0.upgrade_financial_drilldown_rules_pr05.execute",
 	"av_tools.patches.v1_0.upgrade_financial_drilldown_rules_pr07.execute",
 	"av_tools.banking.setup.after_migrate",
+	"av_tools.patches.v1_0.seed_ifrs18_financial_report_template.execute",
 ]
 
 # Uninstallation
