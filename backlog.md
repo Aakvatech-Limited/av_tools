@@ -30,3 +30,5 @@ Status: Implemented in source; draft PR and live UAT/deployment pending.
 - [ ] At BdCEL, coordinate replacement of the legacy Get Total Amount client script, enable native pricing, configure the existing total uplift if applicable, and verify the printed total. Do not alter historical submitted tickets.
 
 See [setup and acceptance checklist](docs/weighbridge-ticket-pricing.md).
+
+For IFRS 18 and subsequent financial-report template work, see [docs/backlog.md](docs/backlog.md).
