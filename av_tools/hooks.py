@@ -277,7 +277,11 @@ scheduler_events = {
 	"cron": {
 		"0 */6 * * *": [
 			"av_tools.av_tools.doctype.parking_bill.parking_bill.check_bills_all_vehicles",
-		]
+		],
+		# every day at 03:50, after csf_tz closes old Material Requests at 03:40
+		"50 3 * * *": [
+			"av_tools.av_tools_hooks.purchase_order.auto_close_purchase_order",
+		],
 	},
 	"daily": [
 		"av_tools.av_tools.doctype.visibility.visibility.trigger_daily_alerts",
