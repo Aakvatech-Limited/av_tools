@@ -20,10 +20,16 @@ be reviewed before using this for formal IFRS 18 reporting. See [setup and accep
 
 ## WBT-02 — Preserve Weighbridge Ticket references on Credit Notes (v16)
 
-Status: Pending implementation (P1 bug fix).
+Status: Implemented in source; P1 bug fix, draft PR pending Frappe v16 acceptance.
 
-- [ ] Preserve original header and item ticket references on valid Credit Notes against submitted Sales Invoices, including full and partial returns.
-- [ ] Exempt those references from ticket ownership, quantity consumption and Sales Order pricing checks; keep ERPNext return quantity controls.
-- [ ] Ensure client fetches never replace return rows, quantities, prices or dates or claim/release original ticket allocations; audit save, submit and cancellation paths.
-- [ ] Reject unrelated ticket references and retain normal invoice controls and Sales Order pricing.
-- [ ] Add regression tests and verify Frappe v16 acceptance before deployment.
+- [x] Preserve original header and item ticket references on valid Credit Notes against submitted Sales Invoices, including full and partial returns.
+- [x] Exempt those references from ticket ownership, quantity consumption and Sales Order pricing checks; keep ERPNext return quantity controls.
+- [x] Ensure client fetches never replace return rows, quantities, prices or dates or claim/release original ticket allocations; audit save, submit and cancellation paths.
+- [x] Reject unrelated ticket references and retain normal invoice controls and Sales Order pricing.
+- [x] Add nine focused regression tests and a Bench full/partial return lifecycle test.
+- [ ] Run the Bench integration test and confirm native return mapping, standard quantity limits, cancellation, browser UAT, Pilot runtime and CI before deployment.
+
+Credit Notes with ticket references must point to a submitted non-return Sales Invoice of the same company/customer. Ticket-linked rows must match their original Sales Invoice Item. The Credit Note API is reference-only; it does not claim tickets or map weights. No schema, role, navigation or analytics changes.
+
+Local evidence: 16 Python tests passed with a lightweight mocked Frappe runtime (nine new, seven existing pricing); JavaScript syntax and mocked client events passed. No live site available; real Frappe integration and deployment checks remain pending.
+

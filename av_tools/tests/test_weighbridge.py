@@ -183,3 +183,53 @@ class TestWeighbridgeOrderPricing(IntegrationTestCase):
 		self.assertEqual(ticket.items[0].amount, 3 * so.items[0].rate)
 		self.assertEqual(ticket.total_amount, ticket.items[0].amount)
 		self.assertEqual(ticket.currency, so.currency)
+
+	def test_credit_notes_preserve_ticket_allocation_through_submit_and_cancel(self):
+		from erpnext.accounts.doctype.sales_invoice.sales_invoice import make_sales_return
+
+		so = make_sales_order(qty=5, submit=True)
+		ticket = frappe.get_doc("Weighbridge Ticket", create_weighbridge_ticket(so.name, "Sales Order"))
+		ticket.items[0].qty = 5
+		ticket.save()
+		ticket.submit()
+
+		frappe.flags.args = {"target_doctype": "Sales Invoice"}
+		try:
+			invoice = make_target_from_ticket(ticket.name)
+		finally:
+			frappe.flags.args = None
+		invoice.insert()
+		get_ticket_items(ticket.name, "Sales Invoice", invoice.name)
+		invoice.submit()
+		ticket.reload()
+		original_target = (ticket.target_document_type, ticket.target_document_reference)
+		self.assertEqual(original_target, ("Sales Invoice", invoice.name))
+
+		returns = []
+		for quantity in (2, 3):
+			note = make_sales_return(invoice.name)
+			self.assertEqual(note.items[0].weighbridge_ticket, ticket.name)
+			self.assertEqual(note.items[0].sales_invoice_item, invoice.items[0].name)
+			note.items[0].qty = -quantity
+			note.insert()
+			result = get_ticket_items(ticket.name, "Sales Invoice", note.name)
+			self.assertTrue(result["reference_only"])
+			note.submit()
+			self.assertEqual(note.items[0].qty, -quantity)
+			ticket.reload()
+			self.assertEqual((ticket.target_document_type, ticket.target_document_reference), original_target)
+			returns.append(note)
+
+		for note in reversed(returns):
+			note.cancel()
+			ticket.reload()
+			self.assertEqual((ticket.target_document_type, ticket.target_document_reference), original_target)
+
+		full_return = make_sales_return(invoice.name)
+		full_return.insert()
+		full_return.submit()
+		self.assertEqual(full_return.items[0].qty, -5)
+		self.assertEqual(full_return.items[0].weighbridge_ticket, ticket.name)
+		full_return.cancel()
+		ticket.reload()
+		self.assertEqual((ticket.target_document_type, ticket.target_document_reference), original_target)
