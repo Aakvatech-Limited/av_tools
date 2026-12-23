@@ -7,6 +7,7 @@ from frappe.model.document import Document
 from frappe.utils import flt
 
 from av_tools.weigh_bridge.pricing import apply_ticket_prices, resolve_order_rows
+from av_tools.weigh_bridge.validation import is_credit_note
 
 ALLOWED_REFERENCE_DOCTYPES = {
 	"Sales Invoice",
@@ -62,6 +63,13 @@ class WeighbridgeTicket(Document):
 		source_type = self.document_type
 		target_type = self.target_document_type
 
+		if (
+			target_type == "Sales Invoice"
+			and self.target_document_reference
+			and frappe.db.get_value(target_type, self.target_document_reference, "is_return")
+		):
+			frappe.throw(_("A Credit Note cannot be the target of a Weighbridge Ticket."))
+
 		if source_type and target_type and source_type == target_type:
 			frappe.throw(_("Source and Target document types cannot be the same."))
 
@@ -84,6 +92,8 @@ class WeighbridgeTicket(Document):
 			frappe.throw(_("Unsupported document type: {0}").format(self.document_type))
 
 		reference_doc = frappe.get_doc(self.document_type, self.document_reference)
+		if is_credit_note(reference_doc):
+			frappe.throw(_("A Credit Note cannot be the source of a Weighbridge Ticket."))
 
 		if reference_doc.meta.is_submittable and reference_doc.docstatus == 2:
 			frappe.throw(_("{0} {1} is Cancelled.").format(self.document_type, self.document_reference))
@@ -138,6 +148,8 @@ class WeighbridgeTicket(Document):
 			frappe.throw(_("Unsupported document type: {0}").format(self.document_type))
 
 		reference_doc = frappe.get_doc(self.document_type, self.document_reference)
+		if is_credit_note(reference_doc):
+			frappe.throw(_("A Credit Note cannot be the source of a Weighbridge Ticket."))
 		if reference_doc.meta.is_submittable and reference_doc.docstatus == 2:
 			frappe.throw(_("{0} {1} is Cancelled.").format(self.document_type, self.document_reference))
 

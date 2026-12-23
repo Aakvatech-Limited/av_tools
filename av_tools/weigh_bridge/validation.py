@@ -15,6 +15,49 @@ def _get_qty_by_item(rows):
 	return qty_by_item
 
 
+def is_credit_note(doc):
+	return doc.doctype == "Sales Invoice" and bool(doc.get("is_return"))
+
+
+def get_original_invoice(doc):
+	if not doc.get("return_against"):
+		frappe.throw(_("A Credit Note with a Weighbridge Ticket must reference the original Sales Invoice."))
+	original = frappe.get_doc("Sales Invoice", doc.return_against)
+	original.check_permission("read")
+	if (
+		original.docstatus != 1
+		or original.get("is_return")
+		or original.company != doc.company
+		or original.customer != doc.customer
+	):
+		frappe.throw(_("The original Sales Invoice must be submitted and match the Credit Note company and customer."))
+	return original
+
+
+def get_invoice_ticket_names(doc):
+	names = {row.get("weighbridge_ticket") for row in doc.get("items") or []}
+	names.add(doc.get("weighbridge_ticket"))
+	return names - {None, ""}
+
+
+def validate_credit_note_tickets(doc, original):
+	"""Credit Notes inherit references, not a new allocation of weighed quantities."""
+	allowed = get_invoice_ticket_names(original)
+	if doc.get("weighbridge_ticket") and doc.weighbridge_ticket not in allowed:
+		frappe.throw(_("The Weighbridge Ticket is not linked to the original Sales Invoice."))
+
+	original_rows = {row.name: row for row in original.get("items") or []}
+	for row in doc.get("items") or []:
+		ticket = row.get("weighbridge_ticket")
+		if not ticket:
+			continue
+		source = original_rows.get(row.get("sales_invoice_item"))
+		if not source or source.item_code != row.item_code or source.get("weighbridge_ticket") != ticket:
+			frappe.throw(
+				_("Row {0}: the Weighbridge Ticket must match the original Sales Invoice Item.").format(row.idx)
+			)
+
+
 def validate_weighbridge_ticket(doc, method=None):
 	"""Validate ticket-controlled item rows without restricting other document items."""
 	header_ticket = doc.get("weighbridge_ticket")
@@ -23,6 +66,10 @@ def validate_weighbridge_ticket(doc, method=None):
 	if header_ticket:
 		ticket_names.add(header_ticket)
 	if not ticket_names:
+		return
+
+	if is_credit_note(doc):
+		validate_credit_note_tickets(doc, get_original_invoice(doc))
 		return
 
 	for ticket_name in ticket_names:

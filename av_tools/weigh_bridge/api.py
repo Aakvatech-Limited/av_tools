@@ -3,6 +3,11 @@ from frappe import _
 from frappe.utils import flt
 
 from av_tools.weigh_bridge.pricing import calculate_ticket_prices, get_ticket_order, resolve_order_rows
+from av_tools.weigh_bridge.validation import (
+	get_invoice_ticket_names,
+	get_original_invoice,
+	is_credit_note,
+)
 
 ALLOWED_REFERENCE_DOCTYPES = {
 	"Sales Invoice",
@@ -348,6 +353,22 @@ def get_ticket_items(ticket: str, doctype: str | None = None, document_name: str
 
 	doc = frappe.get_doc("Weighbridge Ticket", ticket)
 	doc.check_permission("read")
+	# A saved Credit Note can inspect an inherited ticket, but must never
+	# claim it or return positive weighed quantities for re-mapping.
+	if doctype == "Sales Invoice" and document_name and frappe.db.exists(doctype, document_name):
+		invoice = frappe.get_doc(doctype, document_name)
+		invoice.check_permission("read")
+		if is_credit_note(invoice):
+			original = get_original_invoice(invoice)
+			if ticket not in get_invoice_ticket_names(original):
+				frappe.throw(_("The Weighbridge Ticket is not linked to the original Sales Invoice."))
+			return {
+				"reference_only": True,
+				"items": [],
+				"target_document_type": doc.target_document_type,
+				"target_document_reference": doc.target_document_reference,
+			}
+
 	if doc.docstatus != 1:
 		frappe.throw(_("Weighbridge Ticket must be submitted."))
 
@@ -440,6 +461,9 @@ def create_weighbridge_ticket(source_name: str, source_doctype: str):
 		frappe.throw(_("Unsupported source doctype: {0}").format(source_doctype))
 	doc = frappe.get_doc(source_doctype, source_name)
 	doc.check_permission("read")
+
+	if is_credit_note(doc):
+		frappe.throw(_("Credit Notes retain the original Weighbridge Ticket; they cannot create a new ticket."))
 
 	ticket = frappe.new_doc("Weighbridge Ticket")
 	ticket.document_type = source_doctype

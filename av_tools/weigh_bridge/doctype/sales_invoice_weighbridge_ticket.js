@@ -29,7 +29,7 @@ const set_fields_if_present = (frm, values) => {
 };
 
 const add_create_ticket_button = (frm) => {
-	if (frm.doc.docstatus !== 1) {
+	if (frm.doc.docstatus !== 1 || frm.doc.is_return) {
 		return;
 	}
 
@@ -142,7 +142,7 @@ const apply_ticket_fields = (frm, ticket) => {
 };
 
 const handle_ticket_change = (frm, options = {}) => {
-	if (!frm.doc.weighbridge_ticket) {
+	if (frm.doc.is_return || !frm.doc.weighbridge_ticket) {
 		return;
 	}
 
@@ -162,7 +162,7 @@ const handle_ticket_change = (frm, options = {}) => {
 				return;
 			}
 
-			if (!apply_values) {
+			if (!apply_values || frm.doc.is_return || r.message.reference_only) {
 				return;
 			}
 
