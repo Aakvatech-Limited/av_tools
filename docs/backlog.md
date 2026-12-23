@@ -17,3 +17,13 @@ Status: Implemented in source; draft PR, deployment acceptance pending.
 
 The Demo16 template reconciled in 2025 and 2026 with zero variance; unmapped amounts must
 be reviewed before using this for formal IFRS 18 reporting. See [setup and acceptance](ifrs18-financial-report-template.md).
+
+## WBT-02 — Preserve Weighbridge Ticket references on Credit Notes (v16)
+
+Status: Pending implementation (P1 bug fix).
+
+- [ ] Preserve original header and item ticket references on valid Credit Notes against submitted Sales Invoices, including full and partial returns.
+- [ ] Exempt those references from ticket ownership, quantity consumption and Sales Order pricing checks; keep ERPNext return quantity controls.
+- [ ] Ensure client fetches never replace return rows, quantities, prices or dates or claim/release original ticket allocations; audit save, submit and cancellation paths.
+- [ ] Reject unrelated ticket references and retain normal invoice controls and Sales Order pricing.
+- [ ] Add regression tests and verify Frappe v16 acceptance before deployment.
