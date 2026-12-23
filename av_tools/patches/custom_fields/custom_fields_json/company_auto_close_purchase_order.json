@@ -20,5 +20,17 @@
     "depends_on": "eval: doc.enable_auto_close_purchase_order == 1",
     "mandatory_depends_on": "eval: doc.enable_auto_close_purchase_order == 1",
     "description": "Age in days, counted from the Purchase Order's date."
+  },
+  {
+    "doctype": "Custom Field",
+    "dt": "Company",
+    "fieldname": "auto_close_purchase_order_notify_role",
+    "fieldtype": "Link",
+    "options": "Role",
+    "label": "Notify Role on Auto Close",
+    "insert_after": "close_purchase_order_after",
+    "default": "Purchase Manager",
+    "depends_on": "eval: doc.enable_auto_close_purchase_order == 1",
+    "description": "Users with this role get one email and Desk notification per run, listing the Purchase Orders that were closed automatically. Leave empty for no notification."
   }
 ]
