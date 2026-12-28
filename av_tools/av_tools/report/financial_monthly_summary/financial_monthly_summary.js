@@ -1,6 +1,16 @@
 // Copyright (c) 2026, Aakvatech and contributors
 // For license information, please see license.txt
 
+function set_monthly_summary_party_requirements(report) {
+	const provider = report.get_filter_value("provider");
+	const required = provider !== "Stock" && provider !== "Asset";
+	for (const fieldname of ["party_type", "party"]) {
+		const filter = report.get_filter(fieldname);
+		filter.df.reqd = Number(required);
+		filter.refresh();
+	}
+}
+
 frappe.query_reports["Financial Monthly Summary"] = {
 	filters: [
 		{
@@ -90,6 +100,12 @@ frappe.query_reports["Financial Monthly Summary"] = {
 			fieldname: "provider",
 			fieldtype: "Data",
 			hidden: 1,
+			on_change(report) {
+				set_monthly_summary_party_requirements(report);
+				if (!report._no_refresh) {
+					report.refresh(true);
+				}
+			},
 		},
 		{
 			fieldname: "master_type",
@@ -132,6 +148,7 @@ frappe.query_reports["Financial Monthly Summary"] = {
 			hidden: 1,
 		},
 	],
+	onload: set_monthly_summary_party_requirements,
 	formatter: function (value, row, column, data, default_formatter) {
 		if (column.fieldname === "month") {
 			delete column.link_onclick;
