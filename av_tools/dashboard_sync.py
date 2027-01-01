@@ -23,6 +23,7 @@ def execute():
 	validate_dashboard("Manufacturing BOM Variance")
 	validate_dashboard("Sales Manager Pricing")
 	validate_dashboard("Trip Sheet Operations")
+	validate_dashboard("PDF Optimization")
 
 
 def sync_module(module):

@@ -1,0 +1,20 @@
+{
+ "doctype": "Dashboard Chart",
+ "name": "PDFs by Optimization Status",
+ "chart_name": "PDFs by Optimization Status",
+ "module": "Av Tools",
+ "chart_type": "Custom",
+ "source": "PDF Optimization Status Source",
+ "type": "Bar",
+ "document_type": "PDF Optimization Settings",
+ "timeseries": 0,
+ "is_standard": 1,
+ "is_public": 0,
+ "roles": [
+  {
+   "role": "System Manager"
+  }
+ ],
+ "filters_json": "[]",
+ "dynamic_filters_json": "[]"
+}

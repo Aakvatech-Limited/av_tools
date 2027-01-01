@@ -36,9 +36,13 @@ Local evidence: 16 Python tests passed with a lightweight mocked Frappe runtime 
 
 ## PDF-01 — Site-controlled PDF storage optimization (v16)
 
-Status: Approved; implementation in progress.
+Status: Implemented in source; draft PR and runtime acceptance pending.
 
-- [ ] Opt-in Ghostscript dependency, settings, backup acknowledgement and automatic/selected batch processing.
-- [ ] Local file safety, shared metadata/hash, rollback/recovery, signature/encryption checks, output validation, deduplication and retry/exclusion.
-- [ ] System Manager Desk actions, report, KPI cards, chart, dashboard and navigation.
-- [ ] Regression tests, onboarding, clean installation and upgrade acceptance.
+- [x] Opt-in Ghostscript dependency, settings, backup acknowledgement and automatic/selected batch processing.
+- [x] Local file safety, shared metadata/hash, rollback/recovery, signature/encryption checks, output validation, deduplication and retry/exclusion.
+- [x] System Manager Desk actions, report, KPI cards, chart, dashboard and navigation.
+- [x] Eight isolated engine/worker regression tests (including real Ghostscript) and onboarding guide.
+- [ ] Clean installation, upgrade, worker recovery and role/UI acceptance on a disposable v16 bench.
+- [ ] Confirm CI, Pilot runtime and branch protections.
+
+See [PDF optimization onboarding](pdf-optimization.md).
