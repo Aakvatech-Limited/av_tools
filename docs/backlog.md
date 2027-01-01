@@ -33,3 +33,16 @@ Credit Notes with ticket references must point to a submitted non-return Sales I
 
 Local evidence: 16 Python tests passed with a lightweight mocked Frappe runtime (nine new, seven existing pricing); JavaScript syntax and mocked client events passed. No live site available; real Frappe integration and deployment checks remain pending.
 
+
+## PDF-01 — Site-controlled PDF storage optimization (v16)
+
+Status: Implemented in source; draft PR and runtime acceptance pending.
+
+- [x] Opt-in Ghostscript dependency, settings, backup acknowledgement and automatic/selected batch processing.
+- [x] Local file safety, shared metadata/hash, rollback/recovery, signature/encryption checks, output validation, deduplication and retry/exclusion.
+- [x] System Manager Desk actions, report, KPI cards, chart, dashboard and navigation.
+- [x] Eight isolated engine/worker regression tests (including real Ghostscript) and onboarding guide.
+- [ ] Clean installation, upgrade, worker recovery and role/UI acceptance on a disposable v16 bench.
+- [ ] Confirm CI, Pilot runtime and branch protections.
+
+See [PDF optimization onboarding](pdf-optimization.md).

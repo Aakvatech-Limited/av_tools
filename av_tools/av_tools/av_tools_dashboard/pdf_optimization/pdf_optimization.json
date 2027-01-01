@@ -1,0 +1,31 @@
+{
+ "doctype": "Dashboard",
+ "name": "PDF Optimization",
+ "dashboard_name": "PDF Optimization",
+ "module": "Av Tools",
+ "is_standard": 1,
+ "is_default": 0,
+ "cards": [
+  {
+   "card": "PDF Original Storage MiB"
+  },
+  {
+   "card": "PDF Current Storage MiB"
+  },
+  {
+   "card": "PDF Storage Saved MiB"
+  },
+  {
+   "card": "PDF Storage Reduction Percent"
+  },
+  {
+   "card": "PDF Failed Optimizations"
+  }
+ ],
+ "charts": [
+  {
+   "chart": "PDFs by Optimization Status",
+   "width": "Full"
+  }
+ ]
+}

@@ -15,7 +15,7 @@
  ],
  "icon": "tool",
  "indicator_color": "blue",
- "content": "[{\"id\":\"title\",\"type\":\"header\",\"data\":{\"text\":\"AV Tools Administration\",\"col\":12}},{\"id\":\"shortcut_0\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"AV Tools Settings\",\"col\":4}},{\"id\":\"shortcut_1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Theme\",\"col\":4}},{\"id\":\"shortcut_2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Visibility\",\"col\":4}},{\"id\":\"card_0\",\"type\":\"card\",\"data\":{\"card_name\":\"Settings\",\"col\":4}},{\"id\":\"card_1\",\"type\":\"card\",\"data\":{\"card_name\":\"Implementation Tools\",\"col\":4}},{\"id\":\"card_2\",\"type\":\"card\",\"data\":{\"card_name\":\"Access Audit\",\"col\":4}},{\"id\":\"card_3\",\"type\":\"card\",\"data\":{\"card_name\":\"Diagnostics\",\"col\":4}}]",
+ "content": "[{\"id\":\"title\",\"type\":\"header\",\"data\":{\"text\":\"AV Tools Administration\",\"col\":12}},{\"id\":\"shortcut_0\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"AV Tools Settings\",\"col\":4}},{\"id\":\"shortcut_1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Theme\",\"col\":4}},{\"id\":\"shortcut_2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Visibility\",\"col\":4}},{\"id\":\"pdf_optimization\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"PDF Optimization\",\"col\":4}},{\"id\":\"card_0\",\"type\":\"card\",\"data\":{\"card_name\":\"Settings\",\"col\":4}},{\"id\":\"card_1\",\"type\":\"card\",\"data\":{\"card_name\":\"Implementation Tools\",\"col\":4}},{\"id\":\"card_2\",\"type\":\"card\",\"data\":{\"card_name\":\"Access Audit\",\"col\":4}},{\"id\":\"card_3\",\"type\":\"card\",\"data\":{\"card_name\":\"Diagnostics\",\"col\":4}}]",
  "links": [
   {
    "type": "Card Break",
@@ -212,13 +212,19 @@
    "label": "Visibility",
    "doc_view": "List",
    "color": "Blue"
+  },
+  {
+   "type": "URL",
+   "url": "/desk/pdf-optimization",
+   "label": "PDF Optimization",
+   "color": "Blue"
   }
  ],
  "charts": [],
  "number_cards": [],
  "quick_lists": [],
  "custom_blocks": [],
- "modified": "2026-10-10 11:00:00.000000",
+ "modified": "2027-01-01 00:00:00.000000",
  "owner": "Administrator",
  "modified_by": "Administrator"
 }

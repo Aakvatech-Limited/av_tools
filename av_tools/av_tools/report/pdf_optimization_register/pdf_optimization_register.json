@@ -1,0 +1,15 @@
+{
+ "doctype": "Report",
+ "name": "PDF Optimization Register",
+ "report_name": "PDF Optimization Register",
+ "ref_doctype": "PDF Optimization Settings",
+ "module": "Av Tools",
+ "report_type": "Script Report",
+ "is_standard": "Yes",
+ "roles": [
+  {
+   "role": "System Manager"
+  }
+ ],
+ "disabled": 0
+}

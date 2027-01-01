@@ -1,0 +1,85 @@
+{
+ "doctype": "Workspace",
+ "name": "PDF Optimization",
+ "title": "PDF Optimization",
+ "label": "PDF Optimization",
+ "module": "Av Tools",
+ "standard": 1,
+ "public": 1,
+ "is_hidden": 0,
+ "roles": [
+  {
+   "role": "System Manager"
+  }
+ ],
+ "icon": "file",
+ "shortcuts": [
+  {
+   "type": "DocType",
+   "label": "PDF Optimization Settings",
+   "link_to": "PDF Optimization Settings",
+   "doc_view": "List",
+   "color": "Blue"
+  },
+  {
+   "type": "Dashboard",
+   "label": "PDF Optimization Dashboard",
+   "link_to": "PDF Optimization",
+   "color": "Blue"
+  },
+  {
+   "type": "DocType",
+   "label": "Files",
+   "link_to": "File",
+   "doc_view": "List",
+   "color": "Blue"
+  }
+ ],
+ "links": [
+  {
+   "type": "Card Break",
+   "label": "Reports",
+   "hidden": 0
+  },
+  {
+   "type": "Link",
+   "label": "PDF Optimization Register",
+   "link_type": "Report",
+   "link_to": "PDF Optimization Register",
+   "hidden": 0,
+   "is_query_report": 1,
+   "report_ref_doctype": "PDF Optimization Settings"
+  }
+ ],
+ "number_cards": [
+  {
+   "number_card_name": "PDF Original Storage MiB",
+   "label": "PDF Original Storage MiB"
+  },
+  {
+   "number_card_name": "PDF Current Storage MiB",
+   "label": "PDF Current Storage MiB"
+  },
+  {
+   "number_card_name": "PDF Storage Saved MiB",
+   "label": "PDF Storage Saved MiB"
+  },
+  {
+   "number_card_name": "PDF Storage Reduction Percent",
+   "label": "PDF Storage Reduction Percent"
+  },
+  {
+   "number_card_name": "PDF Failed Optimizations",
+   "label": "PDF Failed Optimizations"
+  }
+ ],
+ "charts": [
+  {
+   "chart_name": "PDFs by Optimization Status",
+   "label": "PDFs by Optimization Status"
+  }
+ ],
+ "quick_lists": [],
+ "custom_blocks": [],
+ "content": "[{\"id\":\"pdf_title\",\"type\":\"header\",\"data\":{\"text\":\"PDF Optimization\",\"col\":12}},{\"id\":\"pdf_shortcut_0\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"PDF Optimization Settings\",\"col\":4}},{\"id\":\"pdf_shortcut_1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"PDF Optimization Dashboard\",\"col\":4}},{\"id\":\"pdf_shortcut_2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Files\",\"col\":4}},{\"id\":\"pdf_reports\",\"type\":\"card\",\"data\":{\"card_name\":\"Reports\",\"col\":12}},{\"id\":\"pdf_card_0\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"PDF Original Storage MiB\",\"col\":4}},{\"id\":\"pdf_card_1\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"PDF Current Storage MiB\",\"col\":4}},{\"id\":\"pdf_card_2\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"PDF Storage Saved MiB\",\"col\":4}},{\"id\":\"pdf_card_3\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"PDF Storage Reduction Percent\",\"col\":4}},{\"id\":\"pdf_card_4\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"PDF Failed Optimizations\",\"col\":4}},{\"id\":\"pdf_chart\",\"type\":\"chart\",\"data\":{\"chart_name\":\"PDFs by Optimization Status\",\"col\":12}}]"
+}

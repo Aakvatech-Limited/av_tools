@@ -54,6 +54,7 @@ web_include_css = "/assets/av_tools/css/theme.css"
 # include js in doctype views
 # doctype_js = {"doctype" : "public/js/doctype.js"}
 doctype_js = {
+	"File": "public/js/pdf_optimization_file.js",
 	"Asset": ["public/js/asset_accounting_audit.js", "public/js/asset_lifecycle.js"],
 	"Sales Invoice": [
 		"selling_pricing_engine/sales.js",
@@ -95,6 +96,7 @@ doctype_js = {
 	"Quotation": "selling_pricing_engine/sales.js",
 }
 doctype_list_js = {
+	"File": "public/js/pdf_optimization_list.js",
 	"Bank Transaction": "public/js/bank_transaction_list.js",
 	"Sales Invoice": "public/js/item_wise_tax_detail_rebuild_list.js",
 	"Purchase Invoice": "public/js/item_wise_tax_detail_rebuild_list.js",
@@ -229,6 +231,10 @@ extend_bootinfo = "av_tools.av_tools_hooks.parallel_approval.boot_session"
 # 	}
 # }
 doc_events = {
+	"File": {
+		"validate": "av_tools.pdf_optimizer.service.preserve_tracking",
+		"after_insert": "av_tools.pdf_optimizer.service.enqueue_new_pdf",
+	},
 	"Bank Transaction": {
 		"before_validate": "av_tools.banking.generation.validate_source",
 		"before_insert": "av_tools.banking.generation.require_live_generation",
@@ -313,6 +319,7 @@ doc_events = {
 # ---------------
 
 scheduler_events = {
+	"hourly": ["av_tools.pdf_optimizer.service.enqueue_batch"],
 	"cron": {
 		"0 */6 * * *": [
 			"av_tools.av_tools.doctype.parking_bill.parking_bill.check_bills_all_vehicles",

@@ -1,0 +1,117 @@
+{
+ "doctype": "DocType",
+ "name": "PDF Optimization Settings",
+ "module": "Av Tools",
+ "issingle": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "enabled",
+  "backup_confirmed",
+  "optimize_new",
+  "optimize_existing",
+  "compression_section",
+  "minimum_size_kb",
+  "minimum_savings_percent",
+  "quality",
+  "column_break",
+  "batch_size",
+  "frequency_hours",
+  "timeout_seconds",
+  "last_scheduled_run"
+ ],
+ "fields": [
+  {
+   "fieldname": "enabled",
+   "label": "Enable PDF Optimization",
+   "fieldtype": "Check",
+   "default": "0"
+  },
+  {
+   "fieldname": "backup_confirmed",
+   "label": "Verified site and files backup",
+   "fieldtype": "Check",
+   "default": "0",
+   "description": "Confirm a restorable backup exists before rewriting any PDFs."
+  },
+  {
+   "fieldname": "optimize_new",
+   "label": "Optimize New Uploads",
+   "fieldtype": "Check",
+   "default": "1"
+  },
+  {
+   "fieldname": "optimize_existing",
+   "label": "Optimize Existing PDFs",
+   "fieldtype": "Check",
+   "default": "1"
+  },
+  {
+   "fieldname": "compression_section",
+   "label": "Compression",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "minimum_size_kb",
+   "label": "Minimum File Size (KB)",
+   "fieldtype": "Int",
+   "default": "300",
+   "reqd": 1
+  },
+  {
+   "fieldname": "minimum_savings_percent",
+   "label": "Minimum Size Reduction (%)",
+   "fieldtype": "Int",
+   "default": "15",
+   "reqd": 1
+  },
+  {
+   "fieldname": "quality",
+   "label": "Compression Quality",
+   "fieldtype": "Select",
+   "options": "Screen\nBalanced\nPrint\nPrepress",
+   "default": "Balanced",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break",
+   "label": "",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "batch_size",
+   "label": "Batch Size",
+   "fieldtype": "Int",
+   "default": "25",
+   "reqd": 1
+  },
+  {
+   "fieldname": "frequency_hours",
+   "label": "Processing Frequency (Hours)",
+   "fieldtype": "Int",
+   "default": "1",
+   "reqd": 1
+  },
+  {
+   "fieldname": "timeout_seconds",
+   "label": "Timeout per PDF (Seconds)",
+   "fieldtype": "Int",
+   "default": "120",
+   "reqd": 1
+  },
+  {
+   "fieldname": "last_scheduled_run",
+   "label": "Last Scheduled Batch",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1
+  }
+ ],
+ "track_changes": 1
+}

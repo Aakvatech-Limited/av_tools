@@ -230,7 +230,43 @@
    "link_type": "Report",
    "link_to": "Trip Reference Tracking",
    "child": 1
+  },
+  {
+   "type": "Section Break",
+   "label": "PDF Storage",
+   "child": 0,
+   "indent": 1,
+   "collapsible": 1,
+   "keep_closed": 1
+  },
+  {
+   "type": "Link",
+   "label": "PDF Optimization",
+   "link_type": "Workspace",
+   "link_to": "PDF Optimization",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "PDF Optimization Settings",
+   "link_type": "DocType",
+   "link_to": "PDF Optimization Settings",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "PDF Optimization Register",
+   "link_type": "Report",
+   "link_to": "PDF Optimization Register",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "PDF Optimization Dashboard",
+   "link_type": "Dashboard",
+   "link_to": "PDF Optimization",
+   "child": 1
   }
  ],
- "modified": "2026-12-15 13:15:00.000000"
+ "modified": "2027-01-01 00:00:00.000000"
 }
